@@ -1,0 +1,12 @@
+# Mac-spezifische Dateien
+.DS_Store
+
+# VS Code Einstellungen
+.vscode/
+
+# Logs
+*.log
+
+# Editor-Temp-Dateien
+*.swp
+*~´
