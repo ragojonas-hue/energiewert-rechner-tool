@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energiewert-Rechner Wien</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon: Grünes Haus-Icon mit Energieblitz -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231A5F3A'/><path d='M50 20 L80 50 L75 50 L75 75 L25 75 L25 50 L20 50 Z' fill='%23ffffff'/><path d='M40 50 L60 50 L50 65 Z' fill='%23FFFF00'/></svg>"
+</head>
+<body>
+  <header class="site-header">
+    <h1>Energiewert-Rechner Wien</h1>
+    <p>Berechne den Wert einer Wohnung vor und nach energetischer Sanierung.</p>
+  </header>
+
+  <main class="content">
+    <section id="app-container" class="app-container">
+      <!-- Formular für die Wohnungsdaten -->
+      <form id="energy-form" class="energy-form">
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="district">Wiener Bezirk</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Wähle den Bezirk, in dem die Wohnung liegt. Die Marktpreise variieren stark zwischen Innen- und Außenbezirken.">?</button>
+          </div>
+          <select id="district" name="district" required>
+            <option value="">Bitte wählen</option>
+            <option value="1">1. Bezirk</option>
+            <option value="2">2. Bezirk</option>
+            <option value="3">3. Bezirk</option>
+            <option value="4">4. Bezirk</option>
+            <option value="5">5. Bezirk</option>
+            <option value="6">6. Bezirk</option>
+            <option value="7">7. Bezirk</option>
+            <option value="8">8. Bezirk</option>
+            <option value="9">9. Bezirk</option>
+            <option value="10">10. Bezirk</option>
+            <option value="11">11. Bezirk</option>
+            <option value="12">12. Bezirk</option>
+            <option value="13">13. Bezirk</option>
+            <option value="14">14. Bezirk</option>
+            <option value="15">15. Bezirk</option>
+            <option value="16">16. Bezirk</option>
+            <option value="17">17. Bezirk</option>
+            <option value="18">18. Bezirk</option>
+            <option value="19">19. Bezirk</option>
+            <option value="20">20. Bezirk</option>
+            <option value="21">21. Bezirk</option>
+            <option value="22">22. Bezirk</option>
+            <option value="23">23. Bezirk</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="area">Wohnfläche in m²</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Die Größe der Wohnung in Quadratmetern. Findest du im Mietvertrag oder Grundbuch.">?</button>
+          </div>
+          <input id="area" name="area" type="number" min="20" max="500" placeholder="z. B. 75" required>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="year">Baujahr</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Das Jahr, in dem das Gebäude errichtet wurde. Wohnungen vor 1945 gelten als Altbau, danach als Neubau.">?</button>
+          </div>
+          <input id="year" name="year" type="number" min="1850" max="2026" placeholder="z. B. 1985" required>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="energy-class">Aktuelle Energieklasse</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Findest du im Energieausweis der Wohnung. A = sehr effizient, G = stark sanierungsbedürftig. Falls unbekannt, frage den Vermieter oder schätze anhand des Baujahrs.">?</button>
+          </div>
+          <select id="energy-class" name="energyClass" required>
+            <option value="">Bitte wählen</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="heating">Heizungsart</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Die aktuelle Heizung der Wohnung. Wenn unklar, prüfe die letzte Heizkostenabrechnung oder frage den Vermieter/Hausverwaltung.">?</button>
+          </div>
+          <select id="heating" name="heating" required>
+            <option value="">Bitte wählen</option>
+            <option value="Gas">Gas</option>
+            <option value="Öl">Öl</option>
+            <option value="Fernwärme">Fernwärme</option>
+            <option value="Wärmepumpe">Wärmepumpe</option>
+            <option value="Stromheizung">Stromheizung</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="windows">Fensterzustand</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Einfachverglasung = 1 Glasscheibe (sehr alt), Doppelverglasung = Standard ab 1980er, Dreifachverglasung = modern und energieeffizient.">?</button>
+          </div>
+          <select id="windows" name="windows" required>
+            <option value="">Bitte wählen</option>
+            <option value="Einfachverglasung">Einfachverglasung</option>
+            <option value="Doppelverglasung">Doppelverglasung</option>
+            <option value="Dreifachverglasung">Dreifachverglasung</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="insulation">Außendämmung</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Eine Außendämmung verhindert Wärmeverluste über die Außenwände. Erkennst du oft an der dicken Wandstärke.">?</button>
+          </div>
+          <select id="insulation" name="insulation" required>
+            <option value="">Bitte wählen</option>
+            <option value="Keine">Keine</option>
+            <option value="Teilweise">Teilweise</option>
+            <option value="Vollständig">Vollständig</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <div class="label-with-tooltip">
+            <label for="market-value">Aktueller Marktwert in Euro</label>
+            <button type="button" class="tooltip-btn" data-tooltip="Optional. Falls du einen aktuellen Schätzwert oder Kaufpreis hast, kannst du ihn hier eintragen. Sonst wird er automatisch geschätzt.">?</button>
+          </div>
+          <input id="market-value" name="marketValue" type="number" min="0" step="0.01" placeholder="Optional">
+        </div>
+
+        <button type="submit" class="submit-button">Sanierungspotenzial berechnen</button>
+      </form>
+
+      <section id="ergebnis" class="ergebnis-section">
+        <h2>Dein Sanierungspotenzial</h2>
+
+        <div class="ergebnis-headline">
+          <span id="wertsteigerung-headline">+ 0 €</span>
+          <span class="headline-label">Wertsteigerung</span>
+        </div>
+
+        <div class="ergebnis-cards">
+          <article class="ergebnis-card">
+            <p class="card-label">Aktueller Wert</p>
+            <p class="card-value" id="aktueller-wert">0 €</p>
+          </article>
+          <article class="ergebnis-card">
+            <p class="card-label">Wert nach Sanierung</p>
+            <p class="card-value" id="wert-nach-sanierung">0 €</p>
+          </article>
+          <article class="ergebnis-card highlight-card">
+            <p class="card-label">Wertsteigerung</p>
+            <p class="card-value" id="wertsteigerung-card">+ 0 €</p>
+          </article>
+        </div>
+
+        <div class="chart-container" id="chart-container">
+          <canvas id="vergleichsChart"></canvas>
+        </div>
+
+        <div class="ergebnis-details">
+          <div class="detail-row"><span>Sanierungskosten</span><span id="sanierungskosten-wert">0 €</span></div>
+          <div class="detail-row"><span>Förderungen</span><span id="foerderungen-wert">- 0 €</span></div>
+          <div class="detail-row"><span>Nettokosten</span><span id="nettokosten-wert">0 €</span></div>
+          <div class="detail-row"><span>Heizkostenersparnis pro Jahr</span><span id="heizkosten-wert">0 €</span></div>
+          <div class="detail-row"><span>Amortisation in</span><span id="amortisation-wert">0 Jahre</span></div>
+        </div>
+
+        <div id="empfehlungs-box" class="empfehlungs-box">
+          <p id="empfehlung-text">Wähle alle Felder und berechne dein Ergebnis.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Über dieses Tool Sektion -->
+    <section class="info-section">
+      <h2>Über dieses Tool</h2>
+      <p>Der Energiewert-Rechner Wien hilft dir einzuschätzen, ob sich eine energetische Sanierung deiner Wiener Wohnung lohnt. Die Berechnung basiert auf öffentlichen Marktdaten und Pauschalwerten für Sanierungen.</p>
+      <p>Hintergrund: Ab 2027 tritt die EU-Sanierungspflicht in Kraft. Wohnungen mit schlechter Energieklasse müssen schrittweise saniert werden – wer früh handelt, profitiert von höheren Förderungen und steigenden Immobilienwerten.</p>
+      <p>Datenquellen: WKO Immobilienpreisspiegel 2026, e-control.at (Energiepreise), Wohnfonds Wien (Sanierungsförderungen), Statistik Austria.</p>
+
+      <!-- Rechtlicher Disclaimer -->
+      <div class="disclaimer">
+        <h3>Wichtiger Hinweis</h3>
+        <p>Diese Berechnungen sind unverbindliche Schätzwerte basierend auf Marktpauschalen und allgemeinen Annahmen. Konkrete Werte können je nach Einzelfall stark abweichen. Dieses Tool ersetzt keine individuelle Beratung durch zertifizierte Energieberater, Steuerberater oder Immobiliengutachter. Für verbindliche Aussagen wende dich bitte an entsprechende Fachpersonen. Keine Gewähr auf Richtigkeit, Vollständigkeit oder Aktualität der Daten.</p>
+      </div>
+    </section>
+
+    <!-- Tooltip-Container -->
+    <div id="tooltip" class="tooltip"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2026 Energiewert-Rechner Wien · Erstellt von Jonas</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
